@@ -13,6 +13,7 @@ real campaign collection, and the evidence needed to compare treatments.
 | Understand the metrics and collection roles | [Measurement protocol](https://github.com/NilaBlueshirt/WfTune/wiki/Measurement-Protocol) |
 | Prepare and run a real campaign | [Campaign guide](https://github.com/NilaBlueshirt/WfTune/wiki/Campaign-Guide) |
 | Audit, summarize, and plot results | [Analysis](https://github.com/NilaBlueshirt/WfTune/wiki/Analysis) |
+| Cite the research behind WfTune | [Citation](https://github.com/NilaBlueshirt/WfTune/wiki/Citation) |
 
 ## Additional guides
 
@@ -29,14 +30,9 @@ Real campaign data, scientific inputs, workflow outputs, credentials, and site
 configuration stay outside the source checkout. Synthetic fixtures exercise the
 software; they are not benchmark results.
 
-## Research
+## Citation
 
-WfTune grows out of the measurement methodology and case-study artifacts in
-the [Slurm-Stress-SC26](https://github.com/NilaBlueshirt/Slurm-Stress-SC26)
-repository.
-
-**Related paper:** [*Balancing Workload Performance and Slurm Stress: Four
-Nextflow Deployment Strategies*](https://arxiv.org/abs/2608.13824), the original
-four-backend study.
+See [Citation](https://github.com/NilaBlueshirt/WfTune/wiki/Citation) for the
+research paper, copyable BibTeX and plain-text references, and project provenance.
 
 [Source repository](https://github.com/NilaBlueshirt/WfTune) · [MIT license](https://github.com/NilaBlueshirt/WfTune/blob/main/LICENSE)

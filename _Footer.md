@@ -1,1 +1,1 @@
-[WfTune](https://github.com/NilaBlueshirt/WfTune) · [Documentation home](https://github.com/NilaBlueshirt/WfTune/wiki) · [Paper](https://arxiv.org/abs/2608.13824) · [MIT license](https://github.com/NilaBlueshirt/WfTune/blob/main/LICENSE)
+[WfTune](https://github.com/NilaBlueshirt/WfTune) · [Documentation home](https://github.com/NilaBlueshirt/WfTune/wiki) · [Citation](https://github.com/NilaBlueshirt/WfTune/wiki/Citation) · [MIT license](https://github.com/NilaBlueshirt/WfTune/blob/main/LICENSE)

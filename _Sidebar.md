@@ -8,5 +8,6 @@
 - [Manual Nextflow runner](https://github.com/NilaBlueshirt/WfTune/wiki/Manual-Nextflow-Runner)
 - [Energy tools](https://github.com/NilaBlueshirt/WfTune/wiki/Energy-Tools)
 - [Repository layout](https://github.com/NilaBlueshirt/WfTune/wiki/Repository-Layout)
+- [Citation](https://github.com/NilaBlueshirt/WfTune/wiki/Citation)
 
 [Repository](https://github.com/NilaBlueshirt/WfTune) · [Paper](https://arxiv.org/abs/2608.13824)
