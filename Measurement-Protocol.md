@@ -10,8 +10,9 @@ The primary measurements share one lifecycle across all supported treatments:
 
 Low-rate cluster-global `sdiag` samples describe the conditions observed during
 a run. They are contextual evidence, not automatically attributed background
-load. Semantic validation, frozen manifests, configuration hashes, and a
-campaign audit keep incomparable or incomplete trials out of the analysis.
+load. Semantic validation, frozen manifests, configuration hashes, the recorded
+WfTune version, and a campaign audit keep incomparable or incomplete trials out
+of the analysis.
 
 ## Collection and trust boundary
 

@@ -157,3 +157,10 @@ that already exists.
 - **`start_monitor.sh` exits 75.** The preparation and closure guards do not fit
   before the next `sdiag` generation roll. Nothing was created and nothing
   needs replacing. Wait for the fresh generation and start again.
+- **`start_monitor.sh` warns about another WfTune version.** Runs already
+  recorded for this venue came from a different release, or from before
+  version recording. The step still opens the trial, but analysis rejects a
+  campaign that mixes versions unless explicitly overridden. If the mix is
+  unintended, stop with `abort_run.sh` before launching the pipeline, then
+  restore the campaign's release or start a new campaign; see
+  [version recording](https://github.com/NilaBlueshirt/WfTune/wiki/Campaign-Guide#version-recording).

@@ -50,10 +50,38 @@ python analysis/plot_cross_wms.py \
 
 > [!IMPORTANT]
 > Analysis refuses missing, overlapping, censored, corrupt, or
-> configuration-drifted runs. It does not generate substitute observations.
+> configuration-drifted runs, and campaigns whose runs carry different WfTune
+> versions. It does not generate substitute observations.
 
 ## Selecting the campaign scope
 
 Analysis discovers `ROOT/<venue>/repN` trees when no `--venue` is supplied;
 pass it explicitly to select a subset. Match `--backends` to the treatments
 collected for the campaign and `--through-rep` to its replicate coverage.
+
+## WfTune versions
+
+Every run in the selected campaign must carry the same
+[recorded WfTune version](https://github.com/NilaBlueshirt/WfTune/wiki/Campaign-Guide#version-recording).
+Runs collected before version recording have no `wftune` object in `run.json`;
+they remain readable and count as one more version, "unrecorded", so they
+cannot be mixed with versioned runs either.
+
+To analyze a mixed campaign deliberately, add `--allow-version-drift`:
+
+```bash
+python analysis/audit_campaign.py /path/to/monitor-root \
+  --through-rep 3 --venue cluster-a --allow-version-drift
+```
+
+`summarize_results.py` and the campaign plotting commands accept the same flag.
+With it, the audit admits the campaign but reports `primary_pass: false`, and
+its report lists `observed_wftune_versions` and
+`unrecorded_wftune_version_count`.
+
+`plot_cross_wms.py` checks each series on its own, so the Nextflow and
+Snakemake roots may carry different versions. The flag admits a series whose
+own runs are mixed and notes it on standard error.
+
+Per-run tables, including the audit's runs CSV and the summary's runs table,
+have a `wftune_version` column that is empty for unrecorded runs.

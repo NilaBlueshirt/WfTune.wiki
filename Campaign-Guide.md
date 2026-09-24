@@ -58,6 +58,29 @@ lock enforces that rule. Analysis discovers `ROOT/<venue>/repN` trees when no
 For a step-by-step alternative, see the
 [manual Nextflow procedure](https://github.com/NilaBlueshirt/WfTune/wiki/Manual-Nextflow-Runner).
 
+## Version recording
+
+The [`VERSION`](https://github.com/NilaBlueshirt/WfTune/blob/main/VERSION) file
+at the harness root names the installed WfTune release as one SemVer string,
+such as `0.1.0`. A pre-release suffix such as `0.2.0-dev.1` marks a checkout
+between releases; build metadata (`+...`) is rejected. Preflight requires the
+file to be root-owned, not group/world-writable, not a symlink, and readable by
+the benchmark user, whose batch job also reads it.
+
+Each trial records the version twice: the controller writes `wftune_version` to
+`trial.env` at trial start, and the batch job writes the version it reads on the
+compute node to `handoff/pipeline_contract.env`. The collector refuses a run
+whose two values differ, which catches a different WfTune copy at the same path
+on the compute nodes, and stores the agreed value in `run.json` as
+`"wftune": {"version": "0.1.0"}`.
+
+Before each trial, the automated and manual runners warn when runs already
+recorded for the venue carry another version, or none. The trial still runs,
+but [analysis](https://github.com/NilaBlueshirt/WfTune/wiki/Analysis#wftune-versions)
+rejects a campaign that mixes versions unless explicitly overridden. Change the
+installed release only between campaigns, and collect the new campaign in a
+fresh monitoring root or under a new venue label.
+
 ## Data separation
 
 **Keep every real data root outside the source checkout.** The controller

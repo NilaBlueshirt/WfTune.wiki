@@ -87,9 +87,31 @@ labels. It contains no observations copied from a real campaign. Pass
 smoke-testing the cross-WMS join; this is still parser test data, not a model of
 Snakemake performance.
 
+Each fabricated `run.json` records the checkout's
+[`VERSION`](https://github.com/NilaBlueshirt/WfTune/blob/main/VERSION). Pass
+`--wftune-version [REP=]VERSION` to override it for every replicate or for one,
+or use `unrecorded` to omit it, as a run from before version recording would.
+For example, this campaign mixes versions, so the audit rejects it:
+
+```bash
+python examples/synthetic/make_fixture.py /tmp/wftune-mixed --reps 2 \
+  --wftune-version 2=unrecorded
+```
+
 The generated numbers are intentionally plausible enough to exercise figures,
 but they are not evidence and must not be reported, compared, or published as
 benchmark results.
+
+## Run the tests
+
+The unit tests run offline and need neither Slurm nor root access. Run them
+from the repository root with the analysis environment active:
+
+```bash
+python -m unittest discover -s tests
+```
+
+Tests of the Bash helpers are skipped when `bash` is not on the `PATH`.
 
 ## Next steps
 
